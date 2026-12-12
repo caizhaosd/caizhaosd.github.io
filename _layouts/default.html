@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.summary | default: site.description | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</head>
+<body>
+  {% include icons.html %}
+  <a class="skip" href="#main">跳至正文</a>
+  <aside id="sidebar">
+    <div class="brand">
+      <a href="{{ '/knowledge/' | relative_url }}">{% include icon.html name="terminal" %}{{ site.data.profile.name | escape }}/notes</a>
+      <button class="close" aria-label="关闭目录">{% include icon.html name="close" %}</button>
+    </div>
+    <label class="search">
+      {% include icon.html name="search" %}
+      <input type="search" placeholder="搜索笔记" aria-label="搜索笔记和问题" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+    {% include tree.html %}
+    <div class="other">
+      <a href="{{ '/about/' | relative_url }}">关于</a>
+      {% if site.data.honors.items.size > 0 %}<a href="{{ '/honors/' | relative_url }}">荣誉</a>{% endif %}
+    </div>
+  </aside>
+  <div class="shade"></div>
+  <div class="reader">
+    <header>
+      <button class="toggle" aria-controls="sidebar" aria-label="切换目录" aria-expanded="true">{% include icon.html name="panel" %}</button>
+      <nav class="path" aria-label="当前位置">
+        {% if page.section == 'knowledge' %}
+          <a href="{{ '/knowledge/' | relative_url }}">知识库</a>
+          {% if page.topic %}
+            {% assign current = site.data.progress | where: 'id', page.topic | first %}
+            <a href="{{ '/knowledge/' | append: page.topic | append: '/' | relative_url }}">{{ current.name }}</a>
+          {% endif %}
+        {% elsif page.section == 'problems' %}
+          <a href="{{ '/problems/' | relative_url }}">问题记录</a>
+        {% else %}
+          <span>{{ page.title | escape }}</span>
+        {% endif %}
+        {% if page.layout == 'note' %}<span>{{ page.name | escape }}</span>{% endif %}
+      </nav>
+      <a class="github" href="{{ site.data.profile.github }}" aria-label="GitHub 主页">{% include icon.html name="github" %}</a>
+    </header>
+    <main id="main">{{ content }}</main>
+  </div>
+  <template id="copy"><button aria-label="复制代码" title="复制代码">{% include icon.html name="copy" %}</button></template>
+</body>
+</html>

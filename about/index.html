@@ -1,0 +1,22 @@
+---
+layout: default
+section: about
+title: 关于我
+---
+<div>
+  <h1>你好，我是 {{ site.data.profile.name | escape }}</h1>
+  <p>{{ site.data.profile.bio | escape }}</p>
+  <a href="{{ site.data.profile.github }}">GitHub</a> · <a href="{{ '/honors/' | relative_url }}">荣誉记录</a>
+  <h2>学习进度</h2>
+  <p>按主题整理已收录的笔记和下一步练习。</p>
+  {% assign notes = site.pages | where: "layout", "note" | where: "section", "knowledge" %}
+  <div class="entries progress">
+    {% for subject in site.data.progress %}
+    <a href="{{ '/knowledge/' | append: subject.id | append: '/' | relative_url }}">
+      <span>{{ subject.name }}</span>
+      <strong>{{ subject.next }}</strong>
+      <small>{{ notes | where: "topic", subject.id | size }} 篇笔记</small>
+    </a>
+    {% endfor %}
+  </div>
+</div>

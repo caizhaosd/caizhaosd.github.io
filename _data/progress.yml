@@ -1,0 +1,25 @@
+# 每个主题的笔记数量由 Jekyll 统计，next 表示建议的下一步练习。
+- id: slam
+  name: SLAM
+  description: 同时定位与建图
+  next: 画一条闭合轨迹，比较加入回环约束前后的终点偏差。
+- id: gis
+  name: GIS
+  description: 地理信息与空间分析
+  next: 用同一组地标比较经纬度坐标与平面投影坐标。
+- id: python
+  name: Python
+  description: 编程与数据处理
+  next: 给轨迹长度函数补上空列表和重复点的测试。
+- id: mathematics
+  name: 数学基础
+  description: 线性代数与几何
+  next: 推导二维刚体变换的逆变换，再把地图坐标还原到局部坐标。
+- id: 3dgs
+  name: 3DGS
+  description: 三维高斯泼溅与重建
+  next: 固定两个高斯的颜色，观察不透明度对混合结果的影响。
+- id: mapping
+  name: 测绘制图
+  description: 工程测量与地图制图
+  next: 选取两条不同坡度的路线，对照等高线疏密和实际高差。

@@ -1,0 +1,8 @@
+---
+layout: default
+title: 全部笔记
+section: knowledge
+---
+{% assign notes = site.pages | where: 'layout', 'note' | where: 'section', 'knowledge' | sort: 'updated' | reverse %}
+<h1 id="notes">全部笔记</h1>
+{% include entries.html items=notes %}

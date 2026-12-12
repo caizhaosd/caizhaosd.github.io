@@ -1,0 +1,6 @@
+<a class="file" href="{{ include.entry.url | relative_url }}"
+   {% if include.entry.url == page.url %}aria-current="page"{% endif %}
+   title="{{ include.entry.title | escape }}"
+   data-search="{{ include.entry.section }} {{ include.entry.topic }} {{ include.entry.name | escape }} {{ include.description | escape }} {{ include.entry.summary | escape }}">
+  {% include icon.html name="file" %}{{ include.entry.label | default: include.entry.title | escape }}
+</a>

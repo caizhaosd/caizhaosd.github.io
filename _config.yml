@@ -1,0 +1,24 @@
+title: caizhaosd 的个人知识库
+description: 记录 SLAM、GIS、Python、数学、三维高斯泼溅和测绘制图的学习笔记与问题解法。
+url: https://caizhaosd.github.io
+baseurl: ""
+start_note: knowledge/python/path-length.md
+lang: zh-CN
+timezone: Asia/Shanghai
+markdown: kramdown
+permalink: pretty
+exclude:
+  - assets/images
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+defaults:
+  - scope:
+      path: "knowledge"
+    values:
+      section: knowledge
+  - scope:
+      path: "problems"
+    values:
+      section: problems

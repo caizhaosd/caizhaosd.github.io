@@ -1,0 +1,18 @@
+---
+layout: default
+section: honors
+title: 荣誉墙
+---
+<div>
+  <h1>荣誉墙</h1>
+  {% for honor in site.data.honors.items %}
+  <section>
+    <small>{{ honor.year | escape }}</small>
+    <h2>{{ honor.event | escape }} · {{ honor.result | escape }}</h2>
+    {% if honor.role %}<p>{{ honor.role | escape }}</p>{% endif %}
+    {% if honor.url %}<a href="{{ honor.url | escape }}">查看详情</a>{% endif %}
+  </section>
+  {% else %}
+  <p>暂时没有公开的比赛成绩或荣誉。</p>
+  {% endfor %}
+</div>

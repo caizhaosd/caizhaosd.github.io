@@ -1,0 +1,14 @@
+---
+layout: null
+---
+{% assign start = site.pages | where: 'path', site.start_note | first %}
+{% assign target = start.url | default: '/knowledge/' | relative_url %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="0;url={{ target | escape }}">
+  <title>{{ site.title | escape }}</title>
+</head>
+<body><a href="{{ target | escape }}">打开知识库</a></body>
+</html>

@@ -1,0 +1,8 @@
+---
+layout: default
+section: problems
+title: 问题记录
+---
+{% assign problems = site.pages | where: 'layout', 'note' | where: 'section', 'problems' | sort: 'updated' | reverse %}
+<h1>问题记录</h1>
+{% include entries.html items=problems %}

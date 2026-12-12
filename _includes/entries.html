@@ -1,0 +1,12 @@
+<div class="entries">
+  {% for entry in include.items %}
+    {% assign subject = site.data.progress | where: 'id', entry.topic | first %}
+    <a href="{{ entry.url | relative_url }}">
+      <span>{{ subject.name }}</span>
+      <strong>{{ entry.title | escape }}</strong>
+      <time datetime="{{ entry.updated }}">{{ entry.updated }}</time>
+    </a>
+  {% else %}
+    <p>还没有公开的记录。</p>
+  {% endfor %}
+</div>

@@ -1,0 +1,8 @@
+---
+layout: default
+---
+{% assign subject = site.data.progress | where: 'id', page.topic | first %}
+{% assign notes = site.pages | where: 'layout', 'note' | where: 'section', 'knowledge' | where: 'topic', page.topic | sort: 'updated' | reverse %}
+<h1>{{ subject.name }}</h1>
+<p>{{ subject.description }}</p>
+{% include entries.html items=notes %}

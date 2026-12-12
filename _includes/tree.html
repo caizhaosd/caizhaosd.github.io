@@ -1,0 +1,25 @@
+{% assign articles = site.pages | where: "layout", "note" | sort: "updated" | reverse %}
+{% assign notes = articles | where: "section", "knowledge" %}
+{% assign issues = articles | where: "section", "problems" %}
+<nav class="tree" aria-label="笔记目录">
+  <a class="group" href="{{ '/knowledge/' | relative_url }}">知识库</a>
+  {% for topic in site.data.progress %}
+    {% assign files = notes | where: 'topic', topic.id %}
+    <details open>
+      <summary>{% include icon.html name="next" %}{% include icon.html name="folder" %}{{ topic.name }}</summary>
+      <div class="files">
+        {% for file in files %}
+          {% include file.html entry=file description=topic.description %}
+        {% else %}
+          <a href="{{ '/knowledge/' | append: topic.id | append: '/' | relative_url }}">查看主题</a>
+        {% endfor %}
+      </div>
+    </details>
+  {% endfor %}
+  <a class="group" href="{{ '/problems/' | relative_url }}">问题记录</a>
+  {% for issue in issues %}
+    {% assign topic = site.data.progress | where: "id", issue.topic | first %}
+    {% include file.html entry=issue description=topic.name %}
+  {% endfor %}
+  <p hidden role="status">没有匹配的笔记</p>
+</nav>
